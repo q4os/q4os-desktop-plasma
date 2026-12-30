@@ -1,0 +1,5 @@
+# a plasma-desktop update brings the stock launchers back, the postinst sets ours again
+interest-noawait /usr/share/plasma/plasmoids/org.kde.plasma.taskmanager/contents/config/main.xml
+interest-noawait /usr/share/plasma/plasmoids/org.kde.plasma.kicker/contents/config/main.xml
+interest-noawait /usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/config/main.xml
+interest-noawait /usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js

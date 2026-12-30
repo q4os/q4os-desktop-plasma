@@ -1,0 +1,30 @@
+[Desktop Entry]
+#web pages while no browser is installed; InitialPreference: any browser goes before it. In q4os-base: no_browser.sh
+#not x-scheme-handler/http(s): by that our tools (welcome, profiler, account) see whether there is a browser
+#the name is shown in System Settings > File Associations
+Type=Application
+Name=No web browser
+Name[cs]=Žádný webový prohlížeč
+Name[de]=Kein Webbrowser
+Name[es]=Ningún navegador web
+Name[fr]=Aucun navigateur web
+Name[he]=אין דפדפן אינטרנט
+Name[hu]=Nincs webböngésző
+Name[id]=Tidak ada peramban web
+Name[it]=Nessun browser web
+Name[ja]=ウェブブラウザーなし
+Name[nl]=Geen webbrowser
+Name[pl]=Brak przeglądarki internetowej
+Name[pt]=Nenhum navegador de Internet
+Name[pt_BR]=Nenhum navegador da Internet
+Name[ru]=Нет веб-браузера
+Name[sv]=Ingen webbläsare
+Name[tr]=Web tarayıcısı yok
+Name[uk]=Немає веббраузера
+Name[zh_CN]=无网页浏览器
+Icon=globe
+Exec=dash /usr/share/apps/q4os_system/bin/no_browser.sh %u
+MimeType=text/html;application/xhtml+xml;
+InitialPreference=0
+NoDisplay=true
+StartupNotify=false
