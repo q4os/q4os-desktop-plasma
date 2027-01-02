@@ -113,6 +113,13 @@ case "$1" in
         if [ "$QDSTRA" = "resolute" ] ; then
           sed -i "/    app_software_str,$/d" $CFGFL1 #remove software manager icon from taskbar
         fi
+        sed -i "/writeConfig(.*start-here-kubuntu/d" $CFGFL1 #start button: the Plasma sign instead of Kubuntu's gear
+      fi
+      unset CFGFL1
+      #Kubuntu's settings package sets its gear in the start button of each new account by this script, too
+      CFGFL1="/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/kicker-kickoff-icon.js"
+      if [ -f "$CFGFL1" ] ; then
+        sed -i 's/widget.writeConfig("icon", "start-here-kubuntu");*/{}/' $CFGFL1
       fi
       unset CFGFL1
 
