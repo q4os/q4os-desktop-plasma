@@ -135,6 +135,15 @@ case "$1" in
       chmod a+r "$CFGFL1"
       unset CFGFL1
 
+      #Quarkos: Kubuntu's settings package gives the lock screen a picture with the name "kubuntu" on it. The lock screen gets
+      #the wallpaper of the desktop instead. A file that is already there, ours or the administrator's, is left as it is
+      CFGFL1="/etc/xdg/kscreenlockerrc"
+      if [ ! -e "$CFGFL1" ] && [ -f "/usr/share/kubuntu-default-settings/kf5-settings/kscreenlockerrc" ] && [ -d "/usr/share/wallpapers/Next" ] ; then
+        printf '%s\n' '[Greeter][Wallpaper][org.kde.image][General]' 'Image=file:///usr/share/wallpapers/Next/' 'PreviewImage=file:///usr/share/wallpapers/Next/' > "$CFGFL1"
+        chmod a+r "$CFGFL1"
+      fi
+      unset CFGFL1
+
       if [ "$QDSTRA" != "bookworm" ] && [ "$QDSTRA" != "bullseye" ] && [ "$QDSTRA" != "noble" ] && [ "$QDSTRA" != "jammy" ] && [ "$QDSTRA" != "raspbian12" ] ; then
         #don't run KDE's Welcome Center next to the Q4OS welcome screen: Plasma 6 starts it for an account without a last seen
         #version (the old ShouldShow key is not read any more), and writes the real one into the account's own file then
